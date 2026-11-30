@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>SULFUR</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('7a72f3b2-cf22-4f27-a2a9-21c636b8157f/4f99982d-76fa-499d-92d5-711bc824e61c.jpg');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="7a72f3b2-cf22-4f27-a2a9-21c636b8157f/44627f7c-6c3e-4860-94fe-5c84d8eccc04.ico"/> SULFUR</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="7a72f3b2-cf22-4f27-a2a9-21c636b8157f/f97fd5ab-2638-4495-8d7c-b61e3631efc6.jpg"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>9h 55m 0s</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="#quicklink-2026-11-15">2026-11-15</a> 23:45:15</TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="#quicklink-2026-11-10">2026-11-10</a> 0:45:39</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="#quicklink-2026-11-10">2026-11-10</a> 0:45:47</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="index.html#quicklink-Played">Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="#quicklink-Steam">Steam</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="#quicklink-Steam">Steam</a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="#quicklink-2026-10-28">2026-10-28</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="#quicklink-70">70</a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD><a href="#quicklink-Adventure">Adventure</a><br/><a href="#quicklink-Indie">Indie</a><br/><a href="#quicklink-Role-playing (RPG)">Role-playing (RPG)</a><br/><a href="#quicklink-Shooter">Shooter</a><br/><a href="#quicklink-Simulator">Simulator</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="#quicklink-Perfect Random">Perfect Random</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD><a href="#quicklink-Perfect Random">Perfect Random</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD><a href="#quicklink-Single Player">Single Player</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://store.steampowered.com/app/2124120/SULFUR" target="_blank">Steam</a><br/><a href="https://twitter.com/perfectrandom_" target="_blank">Twitter</a><br/><a href="https://discord.gg/p5CPkfAnTn" target="_blank">Discord</a><br/><a href="https://www.sulfur.tv/" target="_blank">Official Website</a><br/><a href="https://www.twitch.tv/directory/category/sulfur" target="_blank">Twitch</a><br/><a href="https://www.facebook.com/sulfurgame" target="_blank">Facebook</a><br/><a href="https://www.instagram.com/sulfur_the_game/" target="_blank">Instagram</a><br/><a href="https://bsky.app/profile/perfectrandom.bsky.social" target="_blank">Bluesky</a><br/><a href="https://www.youtube.com/@sulfurgame" target="_blank">YouTube</a><br/><a href="https://www.xbox.com/en-US/games/store/sulfur/9P37QQCPTR8M/0010" target="_blank">Xbox</a><br/><a href="https://store.playstation.com/en-us/concept/10007890" target="_blank">Playstation</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD><a href="#quicklink-2D">2D</a><br/><a href="#quicklink-3D">3D</a><br/><a href="#quicklink-Action Roguelike">Action Roguelike</a><br/><a href="#quicklink-Action RPG">Action RPG</a><br/><a href="#quicklink-Action-Adventure">Action-Adventure</a><br/><a href="#quicklink-Cooking">Cooking</a><br/><a href="#quicklink-Cute">Cute</a><br/><a href="#quicklink-Dark Humor">Dark Humor</a><br/><a href="#quicklink-Difficult">Difficult</a><br/><a href="#quicklink-Dungeon Crawler">Dungeon Crawler</a><br/><a href="#quicklink-Extraction Shooter">Extraction Shooter</a><br/><a href="#quicklink-First-Person">First-Person</a><br/><a href="#quicklink-FPS">FPS</a><br/><a href="#quicklink-Gun Customization">Gun Customization</a><br/><a href="#quicklink-Procedural Generation">Procedural Generation</a><br/><a href="#quicklink-Roguelike">Roguelike</a><br/><a href="#quicklink-Roguelite">Roguelite</a><br/><a href="#quicklink-RPG">RPG</a><br/><a href="#quicklink-Shooter">Shooter</a><br/><a href="#quicklink-Singleplayer">Singleplayer</a><br/></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					<p class="bb_paragraph"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/ad804267fe0c5d05d036384840c0210d.avif?t=1793718407"></span><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/d098c66e7a856188458c03e66ceaf1ba.webp?t=1793718407"></span><br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/d558135a3f11a77749f39c45bf8c573a.avif?t=1793718407"></span></p><p class="bb_paragraph">  </p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/83dcec45376f0e870b579d38e76001ec.poster.avif?t=1793718407"></span><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/8fe0e123d643e016b656284d1b6fe94c.webp?t=1793718407"></span></p><p class="bb_paragraph">Plan ahead, outsmart enemies and progress a world of dark creatures and cunning evil. Utilize playful and tactile weaponry in visceral and intense combat. Create unique builds by combining weapons, gear, tools, and enchantments to suit your playstyle. Whether you’re a gun-blazing risk-taker or a careful strategist, the choice is yours. Adapt your approach, experiment, and survive the dangers of Sulfur.  </p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/bc31c73f3d1d7ee13c52e9c0ca3e6fac.poster.avif?t=1793718407"></span></p><p class="bb_paragraph"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/7ac3965dbd34570a74f43349258e7a14.webp?t=1793718407"></span></p><p class="bb_paragraph">Enter a world packed with relentless action, powerful firearms, and dynamic FPS combat, where unpredictable enemies lurk in every shadow. Arm yourself with an array of weapons that can be modified and enchanted with a vast range of attachments and effects. </p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/f5ae362f409919146deb62a1ccd18494.poster.avif?t=1793718407"></span></p><p class="bb_paragraph">As you explore, uncover hidden secrets, collect valuable loot, and discover rare treasures – but tread carefully. Every decision counts: the gear you bring may be lost if you fail, and the equipment you leave behind won't be there when you need it most. Risk and reward are tightly intertwined in every choice you make.  </p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/b9efbbb5bb817843bd8173c1a21dba4f.poster.avif?t=1793718407"></span></p><p class="bb_paragraph"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/5a496b5afca7fff88e659bedd0c581be.webp?t=1793718407"></span></p><p class="bb_paragraph">Experience the atmosphere, suspense and tribulation of a world in redemption. What happened? And why? Travel through eerie caverns, sordid Black Guild shanties,&nbsp;putrid sewers and pass through castle walls and beyond. Go deeper, head on. Answers come to those who listen.  </p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/c54834a240c60c9d1dae55d77c7769b1.poster.avif?t=1793718407"></span><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/c3b59cf8ed1f853abf75250427e39f6b.webp?t=1793718407"></span></p><p class="bb_paragraph">Explore, discover, uncover. On your adventure you encounter strange creatures in unexpected places—pay attention to their warnings. Whether they despise, admire, or ignore you, your path is yours to forge. Stay alert; these encounters may offer insights, but ultimately, it’s up to you to push forward and find the answers you seek.</p><p class="bb_paragraph"></p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/ad895786aa7b96c8bfbcd32f6bec1c6f.poster.avif?t=1793718407"></span><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/extras/646f7217f58bb2656032d75611c71f2c.webp?t=1793718407"></span></p><p class="bb_paragraph"><i>A bloodstained white collar  </i></p><p class="bb_paragraph"><i>Dirt on your shoes</i></p><p class="bb_paragraph"><i>Your shoulders are aching </i></p><p class="bb_paragraph"><i>Is this but a ruse? </i></p><p class="bb_paragraph"></p><p class="bb_paragraph"><i>A coven is suspect </i></p><p class="bb_paragraph"><i>A church is aflame</i></p><p class="bb_paragraph"><i>Who is the culprit?</i></p><p class="bb_paragraph"><i>Who is to blame?</i></p><p class="bb_paragraph"><i> </i></p><p class="bb_paragraph"><i>Ocean screaming,</i></p><p class="bb_paragraph"><i>Twisting turning</i></p><p class="bb_paragraph"><i>Mouth is dry, </i></p><p class="bb_paragraph"><i>Eyes are burning </i></p><p class="bb_paragraph"></p><p class="bb_paragraph"><i>But you must tread on,  </i></p><p class="bb_paragraph"><i>There is no remorse</i></p><p class="bb_paragraph"><i>Brush the saltwater film </i></p><p class="bb_paragraph"><i>off your Palehorse™ </i></p>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>

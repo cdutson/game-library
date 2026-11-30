@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>Rivage</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('ebee31c7-2bc0-4a50-a8bb-b5449c3a47a5/a043696e-5bc5-497b-9240-e57359c6975b.jpg');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="ebee31c7-2bc0-4a50-a8bb-b5449c3a47a5/37cb7d18-9cf0-4ae5-b126-e7f4631620e2.ico"/> Rivage</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="ebee31c7-2bc0-4a50-a8bb-b5449c3a47a5/4fef2b95-11d0-4831-8427-ed64d6c33b53.jpg"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>Not Played</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="#quicklink-Never">Never</a> </TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="#quicklink-2026-11-29">2026-11-29</a> 23:57:12</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="#quicklink-2026-11-29">2026-11-29</a> 23:57:47</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="index.html#quicklink-Not Played">Not Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="#quicklink-Steam">Steam</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="#quicklink-Steam">Steam</a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="#quicklink-2026-09-22">2026-09-22</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="#quicklink-71">71</a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD><a href="#quicklink-Adventure">Adventure</a><br/><a href="#quicklink-Indie">Indie</a><br/><a href="#quicklink-Puzzle">Puzzle</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="#quicklink-Exnilo Studio">Exnilo Studio</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD><a href="#quicklink-Raw Fury">Raw Fury</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD><a href="#quicklink-Single Player">Single Player</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://store.steampowered.com/app/4094660" target="_blank">Steam</a><br/><a href="https://x.com/RivageTheGame" target="_blank">Twitter</a><br/><a href="https://www.facebook.com/rivagethegame" target="_blank">Facebook</a><br/><a href="https://www.instagram.com/rivagethegame/" target="_blank">Instagram</a><br/><a href="https://www.reddit.com/r/rivagethegame/" target="_blank">Subreddit</a><br/><a href="https://discord.gg/cZw4tH5Enb" target="_blank">Discord</a><br/><a href="https://bsky.app/profile/rivagethegame.bsky.social" target="_blank">Bluesky</a><br/><a href="https://www.rivagethegame.com/" target="_blank">Official Website</a><br/><a href="https://www.xbox.com/en-us/games/store/rivage/9nzvrp8qqz6n" target="_blank">Xbox</a><br/><a href="https://store.playstation.com/en-us/concept/10017506" target="_blank">Playstation</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD><a href="#quicklink-Adventure">Adventure</a><br/><a href="#quicklink-artificial-intelligence">artificial-intelligence</a><br/><a href="#quicklink-Atmospheric">Atmospheric</a><br/><a href="#quicklink-Exploration">Exploration</a><br/><a href="#quicklink-Female Protagonist">Female Protagonist</a><br/><a href="#quicklink-First-Person">First-Person</a><br/><a href="#quicklink-Hidden Object">Hidden Object</a><br/><a href="#quicklink-Indie">Indie</a><br/><a href="#quicklink-Investigation">Investigation</a><br/><a href="#quicklink-Logic">Logic</a><br/><a href="#quicklink-Mystery">Mystery</a><br/><a href="#quicklink-Philosophical">Philosophical</a><br/><a href="#quicklink-Puzzle">Puzzle</a><br/><a href="#quicklink-Realistic">Realistic</a><br/><a href="#quicklink-Science">Science</a><br/><a href="#quicklink-Sci-fi">Sci-fi</a><br/><a href="#quicklink-Singleplayer">Singleplayer</a><br/><a href="#quicklink-Space">Space</a><br/><a href="#quicklink-Story Rich">Story Rich</a><br/><a href="#quicklink-Walking Simulator">Walking Simulator</a><br/></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					<h2 class="bb_tag">In the 25th century, humanity has been forced to expand beyond its solar system. Among the stars, the planet VESTA is discovered, a world that may hold the promise of a new home. To study it, the A.R.E.S. space station is launched into orbit to analyze its potential. But when the station, and the crew, was caught up in a space phenomenon, calamity struck…</h2><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/941184aae8ffc8c32945e2d773439810.poster.avif?t=1795791560"></span></p><p class="bb_paragraph"></p><p class="bb_paragraph">You play as Miranda, who awakens alone aboard the station trapped in a strange phenomenon. With clues of the past echoing through the world: an object out of place, a door newly unlocked, a message left behind almost as if the station itself challenges you. To survive, Miranda must rely on her mind, solving intricate puzzles, experimenting with strange objects, and piecing together the truth behind what happened to her crew and the station itself.</p><p class="bb_paragraph"></p><p class="bb_paragraph">As you unravel the mystery, one truth becomes clear: progress always has a cost. Rivage is an atmospheric sci-fi puzzle adventure that blends exploration, logic, and narrative discovery into a deeply beautiful experience, where each step brings you closer to escape.</p><p class="bb_paragraph"></p><h2 class="bb_tag"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/514e89fd1b3fc941e9c06c3295803cf7.avif?t=1795791560"></span></h2><p class="bb_paragraph">Step aboard the A.R.E.S. station, a meticulously detailed, fully interactable environment where every item tells a story. Examine artifacts, analyze research data, and uncover hidden notes scattered across abandoned workstations.</p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/446661df1bdba5b428ad8ccf0211ee60.poster.avif?t=1795791560"></span></p><h2 class="bb_tag"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/80ebff16f47afd76ad81d480836cf725.avif?t=1795791560"></span></h2><p class="bb_paragraph">The station was once home to a crew, each with their own goals, fears, and philosophies. Now, only fragments of their lives remain: journals, personal logs, and encrypted messages scattered throughout the station. Piece together their relationships, uncover the emotional toll of isolation, and experience a narrative that weaves scientific mystery with human vulnerability.</p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/636b50113c2070f1171f875f4f2fc6cd.poster.avif?t=1795791560"></span></p><h2 class="bb_tag"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/320de5980f1846adbd98372beef84822.avif?t=1795791560"></span></h2><p class="bb_paragraph">Every puzzle in Rivage is woven into the fabric of the story. You’ll repair broken systems, realign malfunctioning mechanisms, and solve environmental challenges that play with gravity, magnetism, and the very flow of time.</p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/f511baa8989490a37c2a2a0c31bc5e8b.poster.avif?t=1795791560"></span></p><h2 class="bb_tag"><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/d5a61903bfff3db318b34394ea416604.avif?t=1795791560"></span></h2><p class="bb_paragraph">With the K9 System, Miranda can log discoveries and retain certain puzzle solutions, allowing players to focus on what truly matters; uncovering the truth behind the distortions that have consumed the station. This balance keeps gameplay engaging, rewarding cleverness and persistence over repetition.</p><p class="bb_paragraph"></p><p class="bb_paragraph"><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4094660/extras/3684401e7490b845aa47888f9e5316be.poster.avif?t=1795791560"></span></p>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>
